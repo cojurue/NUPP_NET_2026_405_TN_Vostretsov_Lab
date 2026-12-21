@@ -3,10 +3,8 @@ using System.Text.Json;
 
 namespace VetClinic.Common;
 
-// Дженерік CRUD сервіс; обмеження where гарантує наявність властивості Id
 public class CrudService<T> : ICrudService<T> where T : class, IEntity
 {
-    // Статичне поле: налаштування серіалізації
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
@@ -14,10 +12,8 @@ public class CrudService<T> : ICrudService<T> where T : class, IEntity
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
 
-    // Вбудована колекція .NET для зберігання даних
     private readonly Dictionary<Guid, T> _items = new();
 
-    // Метод створення (Create)
     public void Create(T element)
     {
         ArgumentNullException.ThrowIfNull(element);
@@ -28,16 +24,13 @@ public class CrudService<T> : ICrudService<T> where T : class, IEntity
         }
     }
 
-    // Метод читання одного елемента (Read)
     public T Read(Guid id) =>
         _items.TryGetValue(id, out var element)
             ? element
             : throw new KeyNotFoundException($"Елемент з Id {id} не знайдено.");
 
-    // Метод читання всіх елементів (повертає копію списку)
     public IEnumerable<T> ReadAll() => _items.Values.ToList();
 
-    // Метод оновлення (Update)
     public void Update(T element)
     {
         ArgumentNullException.ThrowIfNull(element);
@@ -50,7 +43,6 @@ public class CrudService<T> : ICrudService<T> where T : class, IEntity
         _items[element.Id] = element;
     }
 
-    // Метод видалення (Remove)
     public void Remove(T element)
     {
         ArgumentNullException.ThrowIfNull(element);
@@ -61,14 +53,12 @@ public class CrudService<T> : ICrudService<T> where T : class, IEntity
         }
     }
 
-    // Додаткове завдання: збереження даних у файл у форматі JSON
     public void Save(string FilePath)
     {
         var json = JsonSerializer.Serialize(_items.Values.ToList(), JsonOptions);
         File.WriteAllText(FilePath, json);
     }
 
-    // Додаткове завдання: завантаження даних із файлу (замінює поточні)
     public void Load(string FilePath)
     {
         var json = File.ReadAllText(FilePath);
