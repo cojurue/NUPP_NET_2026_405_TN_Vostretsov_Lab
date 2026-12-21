@@ -1,0 +1,17 @@
+@model DogModel
+@{
+    ViewData["Title"] = "Деталі";
+}
+<h1>Деталі</h1>
+<dl>
+    <dt>Ім'я</dt><dd>@Model.Name</dd>
+    <dt>Порода</dt><dd>@Model.Breed</dd>
+    <dt>Вік</dt><dd>@Model.Age</dd>
+    <dt>Вага (кг)</dt><dd>@Model.WeightKg</dd>
+    <dt>Вакциновано</dt><dd>@(Model.IsVaccinated ? "Так" : "Ні")</dd>
+    <dt>Рівень дресирування</dt><dd>@Model.TrainingLevel</dd>
+</dl>
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Редагувати</a> |
+    <a asp-action="Index">Назад</a>
+</p>
