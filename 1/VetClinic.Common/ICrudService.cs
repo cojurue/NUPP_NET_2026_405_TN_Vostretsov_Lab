@@ -1,6 +1,5 @@
 namespace VetClinic.Common;
 
-// Дженерік інтерфейс CRUD сервісу (із завдання)
 public interface ICrudService<T>
 {
     public void Create(T element);
