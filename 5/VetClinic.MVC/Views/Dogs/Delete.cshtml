@@ -1,0 +1,11 @@
+@model DogModel
+@{
+    ViewData["Title"] = "Видалити";
+}
+<h1>Видалити запис</h1>
+<p>Видалити собаку <strong>@Model.Name</strong>?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Видалити</button>
+    <a asp-action="Index">Назад</a>
+</form>

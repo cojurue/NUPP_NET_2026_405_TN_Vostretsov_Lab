@@ -1,0 +1,35 @@
+@model IEnumerable<DogModel>
+@{
+    ViewData["Title"] = "Собаки";
+}
+<h1>Собаки</h1>
+<p><a asp-action="Create">Додати запис</a></p>
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Ім'я</th>
+            <th>Порода</th>
+            <th>Вік</th>
+            <th>Вага (кг)</th>
+            <th>Вакциновано</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Breed</td>
+            <td>@item.Age</td>
+            <td>@item.WeightKg</td>
+            <td>@(item.IsVaccinated ? "Так" : "Ні")</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Деталі</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Редагувати</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Видалити</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
